@@ -1,1 +1,60 @@
-# CairoGO-ML-Assignment
+# CairoGo: From Data to Decision
+
+**Course:** Machine Learning Project — Fall 2026 (FCAI, Cairo University)  
+**Repository Visibility:** Private (Team Members Only)  
+**Team Leader:** Mohammed Yasser (`@Mohammeddddd5`)  
+**Assigned Data Pack:** `CairoGo_pack_v15` (0365 % 25 = 15)
+
+---
+
+## Project Overview
+CairoGo is a two-stage machine learning and decision optimization pipeline built to reduce ride-hailing request failures (`request_failed = 1`) across Cairo:
+1. **Failure Risk Prediction & Ranking (Part 1):** Audit historical trip logs, resolve schema/unit shifts and missingness patterns, train chronologically validated classifiers using strictly request-time features, and rank incoming requests by predicted failure probability (`p_fail`).
+2. **Constrained Intervention Policy (Part 2):** Assign operational interventions (`NO_ACTION`, `CONTACT_CUSTOMER`, `REASSIGN_DRIVER`, `OFFER_INCENTIVE`) to maximize simulated incremental benefit while respecting a **15% batch intervention capacity** and a **3 EGP/request average budget**.
+3. **Service & Manager Dashboard (Part 3):** Expose predictions and policy decisions via a containerized FastAPI service (`GET /health`, `POST /predict`, `POST /decide`) and an interactive manager dashboard.
+
+---
+
+## Final Model & Policy Summary
+
+...
+
+---
+
+## Team Roster & Task Division
+Every team member contributes directly to the core machine learning and decision tasks in Parts 1–2:
+
+| Role | Name & GitHub | University ID | Assigned Tasks & Responsibilities |
+| :--- | :--- | :--- | :--- |
+| **Leader (Option 1)** | Mohammed Yasser (`@Mohammeddddd5`) | Leader ID | **Part 1:** Task 1 (Data Audit: join loss, unit shift, leakage, confounding), Task 2 (Missingness analysis), shared chronological train/val split, Task 3 (`MLPClassifier` scaled/unscaled + early stopping), Task 8 (`predict.py` reproducible predictor), and final merge/validation of `results.json`, `team_analysis.ipynb`, and `T_<leaderID>.zip`. |
+| **Member 2 (Option 2)** | Member 2 | ID 2 | **Part 1:** Task 3 (`Logistic Regression` baseline).<br>**Part 2:** Complete Decision Layer (`build_history.py`, `policy.py` optimization, `decisions.csv`, 3 baseline comparisons, segment-informed policy test, validation calibration, uncertainty intervals, and zone-type misses). |
+| **Member 3 (Option 3)** | Member 3 | ID 3 | **Part 1:** Task 3 (`KNN` scaled/unscaled), Task 5 (`Local-k` research benchmark across 5+ forward-in-time resamples, zone-type $k_i$ analysis, and 3 misclassified trip explanations), and Task 6 (Recent period shift diagnosis & repair). |
+| **Member 4 (Option 4)** | Member 4 | ID 4 | **Part 1:** Task 3 (`HistGradientBoostingClassifier` / GB Tree), Task 3b (`holdout_predictions.csv` & validation recall estimate), and Task 7 (Reviews NLP: `Naive Bayes` & `Linear SVM` with 5+ disagreement explanations). |
+| **Member 5 (Option 5)** | Member 5 | ID 5 | **Part 1:** Task 4 (`K-means` customer clustering, silhouette/stability diagnostics, `segments.csv`, and cluster profiles).<br>**Part 3:** FastAPI endpoints (`service/`), Docker image build/verification, and manager dashboard (`dashboard/summary.json` & `dashboard.png`). |
+
+---
+
+## Repository & Submission Structure
+```text
+├── README.md                  # Project overview, repo link, final model/policy, member tasks
+├── team.csv                   # 5 student IDs 
+├── results.json               # All validated audit, model, NLP, segment & decision metrics
+├── team_analysis.ipynb        # Master reproducible analysis notebook (Tasks 1–7 & Part 2)
+├── predict.py                 # Standalone CLI predictor (loads saved model & applies repairs)
+├── policy.py                  # Standalone CLI decision optimizer
+├── DECISION_RULES.json        # Unchanged simulation cost/effectiveness parameters
+├── customer_history.csv       # Generated via build_history.py
+├── holdout_predictions.csv    # Predicted p_fail for holdout_inputs.csv
+├── segments.csv               # Customer cluster assignments (customer_id, cluster)
+├── decisions.csv              # Final action assignments for holdout requests
+├── models/                    # Saved model & preprocessing artifacts required by predict.py
+├── service/
+│   ├── app.py
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   ├── test_request.py
+│   └── README_SERVICE.md
+└── dashboard/
+    ├── app.py
+    ├── summary.json
+    └── dashboard.png
