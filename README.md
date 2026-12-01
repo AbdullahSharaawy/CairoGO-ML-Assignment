@@ -47,6 +47,7 @@ Every team member contributes directly to the core machine learning and decision
 ├── holdout_predictions.csv    # Predicted p_fail for holdout_inputs.csv
 ├── segments.csv               # Customer cluster assignments (customer_id, cluster)
 ├── decisions.csv              # Final action assignments for holdout requests
+├── CairoGo_pack_v15/          # Data folder
 ├── models/                    # Saved model & preprocessing artifacts required by predict.py
 ├── service/
 │   ├── app.py
