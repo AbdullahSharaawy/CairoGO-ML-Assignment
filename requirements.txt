@@ -1,0 +1,6 @@
+-r service/requirements.txt
+ipykernel
+matplotlib
+seaborn
+pyyaml
+streamlit==1.60.0
