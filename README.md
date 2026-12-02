@@ -30,7 +30,7 @@ Every team member contributes directly to the core machine learning and decision
 | **Member 2 (Option 2)** | Mohammed Nabil | 20231219 | **Part 1:** Task 3 (`Logistic Regression` baseline).<br>**Part 2:** Complete Decision Layer (`build_history.py`, `policy.py` optimization, `decisions.csv`, 3 baseline comparisons, segment-informed policy test, validation calibration, uncertainty intervals, and zone-type misses). |
 | **Member 3 (Option 3)** | Abdellatif | 20230598 | **Part 1:** Task 3 (`KNN` scaled/unscaled), Task 5 (`Local-k` research benchmark across 5+ forward-in-time resamples, zone-type $k_i$ analysis, and 3 misclassified trip explanations), and Task 6 (Recent period shift diagnosis & repair). |
 | **Member 4 (Option 4)** | Abdullah | 20231104 | **Part 1:** Task 3 (`HistGradientBoostingClassifier` / GB Tree), Task 3b (`holdout_predictions.csv` & validation recall estimate), and Task 7 (Reviews NLP: `Naive Bayes` & `Linear SVM` with 5+ disagreement explanations). |
-| **Member 5 (Option 5)** | Abdullah El-Sharaawy |  | **Part 1:** Task 4 (`K-means` customer clustering, silhouette/stability diagnostics, `segments.csv`, and cluster profiles).<br>**Part 3:** FastAPI endpoints (`service/`), Docker image build/verification, and manager dashboard (`dashboard/summary.json` & `dashboard.png`). |
+| **Member 5 (Option 5)** | Abdullah El-Sharaawy | 20230522 | **Part 1:** Task 4 (`K-means` customer clustering, silhouette/stability diagnostics, `segments.csv`, and cluster profiles).<br>**Part 3:** FastAPI endpoints (`service/`), Docker image build/verification, and manager dashboard (`dashboard/summary.json` & `dashboard.png`). |
 
 ---
 
