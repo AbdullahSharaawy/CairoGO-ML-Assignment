@@ -1,10 +1,13 @@
 {
   "team_id": "20230365",
   "version": null,
-  "self_reported_holdout_recall": null,
+  "self_reported_holdout_recall": 0.671134,
   "join": {
     "unmatched_before": 0.0876,
-    "unmatched_zones": ["Helwan", "Maadi"],
+    "unmatched_zones": [
+      "Helwan",
+      "Maadi"
+    ],
     "fix": "Stripped whitespace, normalized case, and mapped legacy_name values to canonical zone_name using zones.csv before left-joining zone attributes."
   },
   "shift": {
@@ -12,11 +15,16 @@
     "day_estimate": "2026-08-26"
   },
   "leakage": {
-    "columns_removed": ["actual_trip_time_min", "cancel_reason", "fare_final", "driver_arrival_min"],
+    "columns_removed": [
+      "actual_trip_time_min",
+      "cancel_reason",
+      "fare_final",
+      "driver_arrival_min"
+    ],
     "single_feature_auc": {
-      "actual_trip_time_min": 1.0, 
-      "cancel_reason": 1.0, 
-      "fare_final": 1.0, 
+      "actual_trip_time_min": 1.0,
+      "cancel_reason": 1.0,
+      "fare_final": 1.0,
       "driver_arrival_min": 1.0
     }
   },
@@ -28,7 +36,7 @@
     "interpretation": "informative"
   },
   "confounding": {
-    "global_slope": -0.1920,
+    "global_slope": -0.192,
     "within_slope": 0.4855,
     "confounder": "zone_type"
   },
@@ -40,10 +48,10 @@
       "cost": null
     },
     "hgb": {
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "auc": 0.955722,
+      "recall_at_15": 0.671134,
+      "brier": 0.060023,
+      "cost": 0.390501
     },
     "knn_fixed": {
       "k": null,
@@ -85,10 +93,40 @@
   },
   "review_disagreements": [
     {
-      "review_id": null,
-      "nb_pred": "",
-      "svm_pred": "",
-      "why": ""
+      "review_id": "022610ad43",
+      "nb_pred": "Good",
+      "svm_pred": "Very good",
+      "why": "True label is Good (NB was right). NB said Good because of words like 'roof', 'feels', 'bad'; SVM said Very good because of words like 'nice', 'heck', 'almost'. The review has 47 words and 0 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
+    },
+    {
+      "review_id": "05e3e8fcf6",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very good",
+      "why": "True label is Excellent (NB was right). NB said Excellent because of words like 'stores', 'purchased', 'tasting'; SVM said Very good because of words like 'party', 'fun', 'bottles'. The review has 123 words and 3 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
+    },
+    {
+      "review_id": "0cda9e9d01",
+      "nb_pred": "Very good",
+      "svm_pred": "Excellent",
+      "why": "True label is Excellent (SVM was right). NB said Very good because of words like 'stroll', 'dessert', 'green'; SVM said Excellent because of words like 'eat', 'over', 'door'. The review has 18 words and 0 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
+    },
+    {
+      "review_id": "10abf5678c",
+      "nb_pred": "Very good",
+      "svm_pred": "Excellent",
+      "why": "True label is Excellent (SVM was right). NB said Very good because of words like 'buffets', 'buffett', 'shrimp'; SVM said Excellent because of words like 'best', 'amazing', 'beautiful'. The review has 102 words and 0 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
+    },
+    {
+      "review_id": "06e0e0eb09",
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "True label is Bad (both were wrong). NB said Very good because of words like 'unusual', 'dressing', 'prosciutto'; SVM said Very bad because of words like 'lettuce', 'yuck', 'money'. The review has 69 words and 3 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
+    },
+    {
+      "review_id": "0d2208ac66",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very good",
+      "why": "True label is Very bad (both were wrong). NB said Excellent because of words like 'sh', 'wholly', '49'; SVM said Very good because of words like 'but', 'foods', '95'. The review has 94 words and 1 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
     }
   ],
   "nn_scaling": {
