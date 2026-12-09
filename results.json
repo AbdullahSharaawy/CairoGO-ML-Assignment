@@ -41,10 +41,10 @@
   },
   "validation": {
     "logistic": {
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "auc": 0.859664,
+      "recall_at_15": 0.428866,
+      "brier": 0.109362,
+      "cost": 0.320957
     },
     "hgb": {
       "auc": 0.955868,
@@ -153,55 +153,86 @@
   },
   "decision": {
     "rules_version": "V4",
-    "policy_name": "",
+    "policy_name": "budget_priced_greedy_lam0.20",
     "public_holdout": {
-      "n_requests": 0,
-      "capacity": 0,
-      "budget": 0,
-      "n_actions": 0,
-      "total_cost": 0,
+      "n_requests": 2828,
+      "capacity": 424,
+      "budget": 8484.0,
+      "n_actions": 424,
+      "total_cost": 8420.0,
       "est_benefit": {
-        "no_action": 0,
-        "top_risk_contact": 0,
-        "cost_aware": 0,
-        "proposed": 0
+        "no_action": 0.0,
+        "top_risk_contact": 3268.69,
+        "cost_aware": 7836.2,
+        "proposed": 8327.27
       }
     },
     "segments_analysis": {
-      "validation": "",
-      "policy_without_segments_sim": 0,
-      "policy_with_segments_sim": 0,
-      "difference": 0,
-      "difference_std": 0,
+      "validation": "train on trips.csv, decide on recent_labelled.csv, customer history from trips.csv only",
+      "policy_without_segments_sim": 1294.0,
+      "policy_with_segments_sim": 824.41,
+      "difference": -469.59,
+      "difference_std": 310.73,
       "claim": "no_difference",
-      "explanation": "",
+      "explanation": "Replacing each customer's own completed-trip count with the cluster mean estimated loss did not improve simulated benefit on recent_labelled: the difference was -469.59 EGP against a bootstrap standard deviation of 310.73, inside the two-standard-deviation band, and the sign was negative. The flat policy already uses the customer's own completed_trips, the most direct value signal, so a cluster average removes information instead of adding it. Cluster labels are arbitrary and the simulator pays no bonus for using them.",
       "segment_table": [
         {
+          "cluster": -1,
+          "n_requests": 92,
+          "mean_est_loss": 52.39,
+          "share_actioned": 0.0217
+        },
+        {
           "cluster": 0,
-          "n_requests": 0,
-          "mean_est_loss": 0,
-          "share_actioned": 0
+          "n_requests": 508,
+          "mean_est_loss": 97.66,
+          "share_actioned": 0.0945
+        },
+        {
+          "cluster": 1,
+          "n_requests": 346,
+          "mean_est_loss": 90.26,
+          "share_actioned": 0.1879
+        },
+        {
+          "cluster": 2,
+          "n_requests": 1509,
+          "mean_est_loss": 144.29,
+          "share_actioned": 0.1763
+        },
+        {
+          "cluster": 3,
+          "n_requests": 373,
+          "mean_est_loss": 77.88,
+          "share_actioned": 0.1153
         }
       ]
     },
     "calibration": {
-      "method": "",
-      "split": "",
-      "brier_before": 0,
-      "brier_after": 0
+      "method": "isotonic regression",
+      "split": "validation sorted by time, first half fits the calibrator (2653 rows), second half evaluated (2653 rows)",
+      "brier_before": 0.107845,
+      "brier_after": 0.10677
     },
     "uncertainty": {
       "metric": "recall_at_15",
-      "point": 0,
-      "ci_low": 0,
-      "ci_high": 0,
-      "method": "bootstrap",
-      "n_resamples": 200
+      "point": 0.428866,
+      "ci_low": 0.404665,
+      "ci_high": 0.457115,
+      "method": "bootstrap percentile, 2000 resamples, seed 0",
+      "n_resamples": 2000
     },
     "error_by_group": {
       "group": "pickup_zone_type",
-      "miss_rate": {},
-      "worst_group": ""
-    }
+      "miss_rate": {
+        "airport": 0.169014,
+        "downtown": 0.84466,
+        "midtown": 0.66426,
+        "new_city": 0.679715,
+        "suburb": 0.336134
+      },
+      "worst_group": "downtown"
+    },
+    "note": "All est_benefit values are estimated benefit (simulated) under published assumptions, not observed profit."
   }
 }
