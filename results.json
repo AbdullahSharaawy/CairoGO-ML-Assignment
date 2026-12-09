@@ -1,25 +1,24 @@
 {
   "team_id": "20230365",
-  "version": null,
+  "version": 15,
   "self_reported_holdout_recall": 0.671134,
   "join": {
-    "unmatched_before": 0.0876,
-    "unmatched_zones": [
-      "Helwan",
-      "Maadi"
-    ],
-    "fix": "Stripped whitespace, normalized case, and mapped legacy_name values to canonical zone_name using zones.csv before left-joining zone attributes."
+    "unmatched_before": 0.087674,
+    "unmatched_after": 0.0,
+    "fix": "removed extra whitespaces, normalized case & mapped legacy_name values to canonical zone_name using zones.csv before left-joining zone attributes."
   },
   "shift": {
     "field": "est_fare",
-    "day_estimate": "2026-08-26"
+    "day_estimate": "2026-08-26",
+    "multiplier": 100,
+    "fix": "Divide est_fare by 100 to correct for a 100x inflation in the fare estimates."
   },
   "leakage": {
-    "columns_removed": [
+    "dropped_columns": [
       "actual_trip_time_min",
       "cancel_reason",
-      "fare_final",
-      "driver_arrival_min"
+      "driver_arrival_min",
+      "fare_final"
     ],
     "single_feature_auc": {
       "actual_trip_time_min": 1.0,
@@ -36,9 +35,9 @@
     "interpretation": "informative"
   },
   "confounding": {
+    "confounder": "zone_type",
     "global_slope": -0.192,
-    "within_slope": 0.4855,
-    "confounder": "zone_type"
+    "within_slope": 0.4855
   },
   "validation": {
     "logistic": {
@@ -48,10 +47,10 @@
       "cost": null
     },
     "hgb": {
-      "auc": 0.955722,
+      "auc": 0.955868,
       "recall_at_15": 0.671134,
-      "brier": 0.060023,
-      "cost": 0.390501
+      "brier": 0.059649,
+      "cost": 0.389747
     },
     "knn_fixed": {
       "k": null,
@@ -67,16 +66,20 @@
       "cost": null
     },
     "nn": {
-      "auc": null,
-      "recall_at_15": null,
-      "hidden_layers": [],
-      "early_stopping": null
+      "auc": 0.924906,
+      "recall_at_15": 0.61134,
+      "hidden_layers": [
+        64,
+        32,
+        16
+      ],
+      "early_stopping": true
     }
   },
   "knn_scaling": "scaled or unscaled",
   "investigation": {
-    "recall_before_fix": null,
-    "recall_after_fix": null
+    "recall_before_fix": 0.188034,
+    "recall_after_fix": 0.621795
   },
   "local_k": {
     "k_selected_on": "train_only",
@@ -130,10 +133,10 @@
     }
   ],
   "nn_scaling": {
-    "auc_scaled": null,
-    "auc_unscaled": null
+    "auc_scaled": 0.924906,
+    "auc_unscaled": 0.923373
   },
-  "nn_decision": "deploy or do_not_deploy",
+  "nn_decision": "do_not_deploy",
   "segmentation": {
     "method": "kmeans",
     "k": 4,
