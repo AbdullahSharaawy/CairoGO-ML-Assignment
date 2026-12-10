@@ -17,7 +17,9 @@ CairoGo is a two-stage machine learning and decision optimization pipeline built
 
 ## Final Model & Policy Summary
 
-...
+**Task 3b model choice:** `HistGradientBoostingClassifier` (`hgb`), frozen from the chronological Task 3 validation comparison. It has the highest conventional-model Recall@15 (0.6804), with AUC 0.9575, Brier 0.0586, and normalized cost 0.1713. The scaled MLP's Recall@15 is 0.6206, so `nn_decision` is `do_not_deploy`.
+
+The final pipeline refit and export for Task 3b, plus holdout scoring, are still pending. Holdout labels must not be used for model selection or tuning.
 
 ---
 
