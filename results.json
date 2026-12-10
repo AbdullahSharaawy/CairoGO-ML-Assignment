@@ -4,7 +4,10 @@
   "self_reported_holdout_recall": null,
   "join": {
     "unmatched_before": 0.0876,
-    "unmatched_zones": ["Helwan", "Maadi"],
+    "unmatched_zones": [
+      "Helwan",
+      "Maadi"
+    ],
     "fix": "Stripped whitespace, normalized case, and mapped legacy_name values to canonical zone_name using zones.csv before left-joining zone attributes."
   },
   "shift": {
@@ -12,11 +15,16 @@
     "day_estimate": "2026-08-26"
   },
   "leakage": {
-    "columns_removed": ["actual_trip_time_min", "cancel_reason", "fare_final", "driver_arrival_min"],
+    "columns_removed": [
+      "actual_trip_time_min",
+      "cancel_reason",
+      "fare_final",
+      "driver_arrival_min"
+    ],
     "single_feature_auc": {
-      "actual_trip_time_min": 1.0, 
-      "cancel_reason": 1.0, 
-      "fare_final": 1.0, 
+      "actual_trip_time_min": 1.0,
+      "cancel_reason": 1.0,
+      "fare_final": 1.0,
       "driver_arrival_min": 1.0
     }
   },
@@ -28,29 +36,29 @@
     "interpretation": "informative"
   },
   "confounding": {
-    "global_slope": -0.1920,
+    "global_slope": -0.192,
     "within_slope": 0.4855,
     "confounder": "zone_type"
   },
   "validation": {
     "logistic": {
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "auc": 0.8597,
+      "recall_at_15": 0.4289,
+      "brier": 0.1094,
+      "cost": 0.3198
     },
     "hgb": {
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "auc": 0.9575,
+      "recall_at_15": 0.6804,
+      "brier": 0.0586,
+      "cost": 0.1713
     },
     "knn_fixed": {
-      "k": null,
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "k": 25,
+      "auc": 0.8232,
+      "recall_at_15": 0.433,
+      "brier": 0.1187,
+      "cost": 0.3982
     },
     "local_k": {
       "auc": null,
@@ -59,13 +67,17 @@
       "cost": null
     },
     "nn": {
-      "auc": null,
-      "recall_at_15": null,
-      "hidden_layers": [],
-      "early_stopping": null
+      "auc": 0.9314,
+      "recall_at_15": 0.6206,
+      "hidden_layers": [
+        64,
+        32,
+        16
+      ],
+      "early_stopping": true
     }
   },
-  "knn_scaling": "scaled or unscaled",
+  "knn_scaling": "scaled",
   "investigation": {
     "recall_before_fix": null,
     "recall_after_fix": null
@@ -92,10 +104,10 @@
     }
   ],
   "nn_scaling": {
-    "auc_scaled": null,
-    "auc_unscaled": null
+    "auc_scaled": 0.9314,
+    "auc_unscaled": 0.9145
   },
-  "nn_decision": "deploy or do_not_deploy",
+  "nn_decision": "do_not_deploy",
   "segmentation": {
     "method": "kmeans",
     "k": 4,
