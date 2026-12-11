@@ -146,7 +146,7 @@ def build_features(
 
 
 def predict(input_path: Path, output_path: Path) -> None:
-    requests = pd.read_csv(input_path, encoding="utf-8-sig")
+    requests = pd.read_csv(input_path, encoding="utf-8-sig", dtype={"trip_id": "string"})
     if len(requests.columns) != len(INPUT_COLUMNS) or set(requests.columns) != set(INPUT_COLUMNS):
         raise ValueError(
             "Input columns must exactly match holdout_inputs.csv: "
