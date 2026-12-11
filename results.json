@@ -61,10 +61,10 @@
       "cost": 0.3982
     },
     "local_k": {
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "auc": 0.8026,
+      "recall_at_15": 0.4381,
+      "brier": 0.1209,
+      "cost": 0.4056
     },
     "nn": {
       "auc": 0.9314,
@@ -84,13 +84,27 @@
   },
   "local_k": {
     "k_selected_on": "train_only",
-    "n_resamples": null,
-    "delta_cost_mean": null,
-    "delta_cost_std": null,
-    "claim": "improves / no difference / worse",
-    "mean_k_by_zone_type": {},
-    "failure_case_trip_ids": [],
-    "failure_reasons": []
+    "n_resamples": 5,
+    "delta_cost_mean": 0.042224,
+    "delta_cost_std": 0.018944,
+    "claim": "worse",
+    "mean_k_by_zone_type": {
+      "airport": 2.9937,
+      "downtown": 1.5881,
+      "midtown": 2.064,
+      "new_city": 3.717,
+      "suburb": 3.0648
+    },
+    "failure_case_trip_ids": [
+      121251,
+      121699,
+      121870
+    ],
+    "failure_reasons": [
+      "Trip 121251 did not fail, but its Local-k score was 1.000, at or above 0.20; the three nearest training consensuses averaged 1.000, causing a false alarm.",
+      "Trip 121699 did not fail, but its Local-k score was 1.000, at or above 0.20; the three nearest training consensuses averaged 1.000, causing a false alarm.",
+      "Trip 121870 did not fail, but its Local-k score was 1.000, at or above 0.20; the three nearest training consensuses averaged 1.000, causing a false alarm."
+    ]
   },
   "segment_interpretations": {
     "0": "one sentence of at least 8 words with the numbers that justify it"
