@@ -1,26 +1,23 @@
 {
   "team_id": "20230365",
-  "version": null,
-  "self_reported_holdout_recall": 0.6804,
+  "version": 15,
+  "self_reported_holdout_recall": 0.671134,
   "join": {
-    "unmatched_before": 0.0876,
+    "unmatched_before": 0.087674,
+    "unmatched_after": 0.0,
+    "fix": "removed extra whitespaces, normalized case & mapped legacy_name values to canonical zone_name using zones.csv before left-joining zone attributes.",
     "unmatched_zones": [
       "Helwan",
       "Maadi"
-    ],
-    "fix": "Stripped whitespace, normalized case, and mapped legacy_name values to canonical zone_name using zones.csv before left-joining zone attributes."
+    ]
   },
   "shift": {
     "field": "est_fare",
-    "day_estimate": "2026-08-26"
+    "day_estimate": "2026-08-26",
+    "multiplier": 100,
+    "fix": "Divide est_fare by 100 to correct for a 100x inflation in the fare estimates."
   },
   "leakage": {
-    "columns_removed": [
-      "actual_trip_time_min",
-      "cancel_reason",
-      "fare_final",
-      "driver_arrival_min"
-    ],
     "single_feature_auc": {
       "actual_trip_time_min": 1.0,
       "cancel_reason": 1.0,
@@ -48,10 +45,10 @@
       "cost": 0.3198
     },
     "hgb": {
-      "auc": 0.9575,
-      "recall_at_15": 0.6804,
-      "brier": 0.0586,
-      "cost": 0.1713
+      "auc": 0.955722,
+      "recall_at_15": 0.671134,
+      "brier": 0.060023,
+      "cost": 0.390501
     },
     "knn_fixed": {
       "k": 25,
@@ -79,8 +76,8 @@
   },
   "knn_scaling": "scaled",
   "investigation": {
-    "recall_before_fix": null,
-    "recall_after_fix": null
+    "recall_before_fix": 0.188034,
+    "recall_after_fix": 0.621795
   },
   "local_k": {
     "k_selected_on": "train_only",
@@ -111,10 +108,40 @@
   },
   "review_disagreements": [
     {
-      "review_id": null,
-      "nb_pred": "",
-      "svm_pred": "",
-      "why": ""
+      "review_id": "022610ad43",
+      "nb_pred": "Good",
+      "svm_pred": "Very good",
+      "why": "True label is Good (NB was right). NB said Good because of words like 'roof', 'feels', 'bad'; SVM said Very good because of words like 'nice', 'heck', 'almost'. The review has 47 words and 0 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
+    },
+    {
+      "review_id": "05e3e8fcf6",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very good",
+      "why": "True label is Excellent (NB was right). NB said Excellent because of words like 'stores', 'purchased', 'tasting'; SVM said Very good because of words like 'party', 'fun', 'bottles'. The review has 123 words and 3 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
+    },
+    {
+      "review_id": "0cda9e9d01",
+      "nb_pred": "Very good",
+      "svm_pred": "Excellent",
+      "why": "True label is Excellent (SVM was right). NB said Very good because of words like 'stroll', 'dessert', 'green'; SVM said Excellent because of words like 'eat', 'over', 'door'. The review has 18 words and 0 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
+    },
+    {
+      "review_id": "10abf5678c",
+      "nb_pred": "Very good",
+      "svm_pred": "Excellent",
+      "why": "True label is Excellent (SVM was right). NB said Very good because of words like 'buffets', 'buffett', 'shrimp'; SVM said Excellent because of words like 'best', 'amazing', 'beautiful'. The review has 102 words and 0 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
+    },
+    {
+      "review_id": "06e0e0eb09",
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "True label is Bad (both were wrong). NB said Very good because of words like 'unusual', 'dressing', 'prosciutto'; SVM said Very bad because of words like 'lettuce', 'yuck', 'money'. The review has 69 words and 3 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
+    },
+    {
+      "review_id": "0d2208ac66",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very good",
+      "why": "True label is Very bad (both were wrong). NB said Excellent because of words like 'sh', 'wholly', '49'; SVM said Very good because of words like 'but', 'foods', '95'. The review has 94 words and 1 negation word(s). NB adds up per-word evidence assuming words are independent, while the SVM learns one weight per word and fits the best separating boundary, so they can split on reviews that mix praise and complaints."
     }
   ],
   "nn_scaling": {
@@ -138,55 +165,86 @@
   },
   "decision": {
     "rules_version": "V4",
-    "policy_name": "",
+    "policy_name": "budget_priced_greedy_lam0.20",
     "public_holdout": {
-      "n_requests": 0,
-      "capacity": 0,
-      "budget": 0,
-      "n_actions": 0,
-      "total_cost": 0,
+      "n_requests": 2828,
+      "capacity": 424,
+      "budget": 8484.0,
+      "n_actions": 424,
+      "total_cost": 8380.0,
       "est_benefit": {
-        "no_action": 0,
-        "top_risk_contact": 0,
-        "cost_aware": 0,
-        "proposed": 0
+        "no_action": 0.0,
+        "top_risk_contact": 3217.66,
+        "cost_aware": 7703.59,
+        "proposed": 8151.95
       }
     },
     "segments_analysis": {
-      "validation": "",
-      "policy_without_segments_sim": 0,
-      "policy_with_segments_sim": 0,
-      "difference": 0,
-      "difference_std": 0,
+      "validation": "train on trips.csv, decide on recent_labelled.csv, customer history from trips.csv only",
+      "policy_without_segments_sim": 1294.0,
+      "policy_with_segments_sim": 824.41,
+      "difference": -469.59,
+      "difference_std": 310.73,
       "claim": "no_difference",
-      "explanation": "",
+      "explanation": "Replacing each customer's own completed-trip count with the cluster mean estimated loss did not improve simulated benefit on recent_labelled: the difference was -469.59 EGP against a bootstrap standard deviation of 310.73, inside the two-standard-deviation band, and the sign was negative. The flat policy already uses the customer's own completed_trips, the most direct value signal, so a cluster average removes information instead of adding it. Cluster labels are arbitrary and the simulator pays no bonus for using them.",
       "segment_table": [
         {
+          "cluster": -1,
+          "n_requests": 92,
+          "mean_est_loss": 52.39,
+          "share_actioned": 0.0217
+        },
+        {
           "cluster": 0,
-          "n_requests": 0,
-          "mean_est_loss": 0,
-          "share_actioned": 0
+          "n_requests": 508,
+          "mean_est_loss": 97.66,
+          "share_actioned": 0.0945
+        },
+        {
+          "cluster": 1,
+          "n_requests": 346,
+          "mean_est_loss": 90.26,
+          "share_actioned": 0.1763
+        },
+        {
+          "cluster": 2,
+          "n_requests": 1509,
+          "mean_est_loss": 144.29,
+          "share_actioned": 0.167
+        },
+        {
+          "cluster": 3,
+          "n_requests": 373,
+          "mean_est_loss": 77.88,
+          "share_actioned": 0.0965
         }
       ]
     },
     "calibration": {
-      "method": "",
-      "split": "",
-      "brier_before": 0,
-      "brier_after": 0
+      "method": "isotonic regression",
+      "split": "validation sorted by time, first half fits the calibrator (2653 rows), second half evaluated (2653 rows)",
+      "brier_before": 0.107845,
+      "brier_after": 0.10677
     },
     "uncertainty": {
       "metric": "recall_at_15",
-      "point": 0,
-      "ci_low": 0,
-      "ci_high": 0,
-      "method": "bootstrap",
-      "n_resamples": 200
+      "point": 0.428866,
+      "ci_low": 0.404665,
+      "ci_high": 0.457115,
+      "method": "bootstrap percentile, 2000 resamples, seed 0",
+      "n_resamples": 2000
     },
     "error_by_group": {
       "group": "pickup_zone_type",
-      "miss_rate": {},
-      "worst_group": ""
-    }
+      "miss_rate": {
+        "airport": 0.169014,
+        "downtown": 0.84466,
+        "midtown": 0.66426,
+        "new_city": 0.679715,
+        "suburb": 0.336134
+      },
+      "worst_group": "downtown"
+    },
+    "note": "All est_benefit values are estimated benefit (simulated) under published assumptions, not observed profit."
   }
 }
