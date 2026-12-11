@@ -17,7 +17,11 @@ CairoGo is a two-stage machine learning and decision optimization pipeline built
 
 ## Final Model & Policy Summary
 
-...
+**Task 3b model choice:** `HistGradientBoostingClassifier` (`hgb`), frozen from the chronological Task 3 validation comparison. It has the highest conventional-model Recall@15 (0.6804), with AUC 0.9575, Brier 0.0586, and normalized cost 0.1713. The scaled MLP's Recall@15 is 0.6206, so `nn_decision` is `do_not_deploy`.
+
+The final HGB pipeline has been refit on all 26,530 labelled trips and exported to `models/model.joblib` with the contract-pinned Python 3.13 / scikit-learn 1.8.0 environment. `predict.py` writes one `p_fail` per holdout request to `holdout_predictions.csv`; `self_reported_holdout_recall` (0.6804) is the validation Recall@15 estimate, not hidden holdout performance. Holdout labels are not used for model selection or tuning.
+
+The predictor applies the known `est_fare` unit change from 2026-08-26 and uses the derived driver, customer, and zone lookups in `models/predictor_lookups.json`. Run it from the repository root with `python predict.py --input <requests.csv> --output <predictions.csv>`.
 
 ---
 
@@ -48,7 +52,7 @@ Every team member contributes directly to the core machine learning and decision
 ├── segments.csv               # Customer cluster assignments (customer_id, cluster)
 ├── decisions.csv              # Final action assignments for holdout requests
 ├── CairoGo_pack_v15/          # Data folder
-├── models/                    # Saved model & preprocessing artifacts required by predict.py
+├── models/                    # model.joblib and derived lookup config required by predict.py
 ├── service/
 │   ├── app.py
 │   ├── Dockerfile

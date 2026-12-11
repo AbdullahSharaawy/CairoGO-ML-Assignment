@@ -5,11 +5,11 @@
  "n_actions": 424,
  "actions_by_type": {
   "NO_ACTION": 2404,
-  "CONTACT_CUSTOMER": 85,
-  "REASSIGN_DRIVER": 145,
-  "OFFER_INCENTIVE": 194
+  "CONTACT_CUSTOMER": 86,
+  "REASSIGN_DRIVER": 146,
+  "OFFER_INCENTIVE": 192
  },
- "total_cost": 8420.0,
- "est_benefit_total": 8327.27,
+ "total_cost": 8380.0,
+ "est_benefit_total": 8151.95,
  "note": "estimated benefit under published assumptions - simulated, not observed profit"
 }

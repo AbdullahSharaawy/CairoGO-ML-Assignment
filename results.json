@@ -5,7 +5,11 @@
   "join": {
     "unmatched_before": 0.087674,
     "unmatched_after": 0.0,
-    "fix": "removed extra whitespaces, normalized case & mapped legacy_name values to canonical zone_name using zones.csv before left-joining zone attributes."
+    "fix": "removed extra whitespaces, normalized case & mapped legacy_name values to canonical zone_name using zones.csv before left-joining zone attributes.",
+    "unmatched_zones": [
+      "Helwan",
+      "Maadi"
+    ]
   },
   "shift": {
     "field": "est_fare",
@@ -14,12 +18,6 @@
     "fix": "Divide est_fare by 100 to correct for a 100x inflation in the fare estimates."
   },
   "leakage": {
-    "dropped_columns": [
-      "actual_trip_time_min",
-      "cancel_reason",
-      "driver_arrival_min",
-      "fare_final"
-    ],
     "single_feature_auc": {
       "actual_trip_time_min": 1.0,
       "cancel_reason": 1.0,
@@ -35,39 +33,39 @@
     "interpretation": "informative"
   },
   "confounding": {
-    "confounder": "zone_type",
     "global_slope": -0.192,
-    "within_slope": 0.4855
+    "within_slope": 0.4855,
+    "confounder": "zone_type"
   },
   "validation": {
     "logistic": {
-      "auc": 0.859664,
-      "recall_at_15": 0.428866,
-      "brier": 0.109362,
-      "cost": 0.320957
+      "auc": 0.8597,
+      "recall_at_15": 0.4289,
+      "brier": 0.1094,
+      "cost": 0.3198
     },
     "hgb": {
-      "auc": 0.955868,
-      "recall_at_15": 0.671134,
-      "brier": 0.059649,
-      "cost": 0.389747
+      "auc": 0.9575,
+      "recall_at_15": 0.6804,
+      "brier": 0.0586,
+      "cost": 0.1713
     },
     "knn_fixed": {
-      "k": null,
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "k": 25,
+      "auc": 0.8232,
+      "recall_at_15": 0.433,
+      "brier": 0.1187,
+      "cost": 0.3982
     },
     "local_k": {
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "auc": 0.8026,
+      "recall_at_15": 0.4381,
+      "brier": 0.1209,
+      "cost": 0.4056
     },
     "nn": {
-      "auc": 0.924906,
-      "recall_at_15": 0.61134,
+      "auc": 0.9314,
+      "recall_at_15": 0.6206,
       "hidden_layers": [
         64,
         32,
@@ -76,20 +74,34 @@
       "early_stopping": true
     }
   },
-  "knn_scaling": "scaled or unscaled",
+  "knn_scaling": "scaled",
   "investigation": {
     "recall_before_fix": 0.188034,
     "recall_after_fix": 0.621795
   },
   "local_k": {
     "k_selected_on": "train_only",
-    "n_resamples": null,
-    "delta_cost_mean": null,
-    "delta_cost_std": null,
-    "claim": "improves / no difference / worse",
-    "mean_k_by_zone_type": {},
-    "failure_case_trip_ids": [],
-    "failure_reasons": []
+    "n_resamples": 5,
+    "delta_cost_mean": 0.042224,
+    "delta_cost_std": 0.018944,
+    "claim": "worse",
+    "mean_k_by_zone_type": {
+      "airport": 2.9937,
+      "downtown": 1.5881,
+      "midtown": 2.064,
+      "new_city": 3.717,
+      "suburb": 3.0648
+    },
+    "failure_case_trip_ids": [
+      121251,
+      121699,
+      121870
+    ],
+    "failure_reasons": [
+      "Trip 121251 did not fail, but its Local-k score was 1.000, at or above 0.20; the three nearest training consensuses averaged 1.000, causing a false alarm.",
+      "Trip 121699 did not fail, but its Local-k score was 1.000, at or above 0.20; the three nearest training consensuses averaged 1.000, causing a false alarm.",
+      "Trip 121870 did not fail, but its Local-k score was 1.000, at or above 0.20; the three nearest training consensuses averaged 1.000, causing a false alarm."
+    ]
   },
   "segment_interpretations": {
     "0": "one sentence of at least 8 words with the numbers that justify it"
@@ -133,8 +145,8 @@
     }
   ],
   "nn_scaling": {
-    "auc_scaled": 0.924906,
-    "auc_unscaled": 0.923373
+    "auc_scaled": 0.9314,
+    "auc_unscaled": 0.9145
   },
   "nn_decision": "do_not_deploy",
   "segmentation": {
@@ -159,12 +171,12 @@
       "capacity": 424,
       "budget": 8484.0,
       "n_actions": 424,
-      "total_cost": 8420.0,
+      "total_cost": 8380.0,
       "est_benefit": {
         "no_action": 0.0,
-        "top_risk_contact": 3268.69,
-        "cost_aware": 7836.2,
-        "proposed": 8327.27
+        "top_risk_contact": 3217.66,
+        "cost_aware": 7703.59,
+        "proposed": 8151.95
       }
     },
     "segments_analysis": {
@@ -192,19 +204,19 @@
           "cluster": 1,
           "n_requests": 346,
           "mean_est_loss": 90.26,
-          "share_actioned": 0.1879
+          "share_actioned": 0.1763
         },
         {
           "cluster": 2,
           "n_requests": 1509,
           "mean_est_loss": 144.29,
-          "share_actioned": 0.1763
+          "share_actioned": 0.167
         },
         {
           "cluster": 3,
           "n_requests": 373,
           "mean_est_loss": 77.88,
-          "share_actioned": 0.1153
+          "share_actioned": 0.0965
         }
       ]
     },
