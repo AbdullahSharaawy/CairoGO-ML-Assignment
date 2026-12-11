@@ -37,16 +37,25 @@ if os.path.exists(pred_path):
         st.info("holdout_predictions.csv must contain valid p_fail values.")
 else:
     st.info("Create holdout_predictions.csv to show the risk summary.")
-st.dataframe(pd.DataFrame(rows)) if rows else st.info("Time-based validation model metrics are missing from results.json.")
-
+if rows:
+    st.dataframe(pd.DataFrame(rows))
+else:
+    st.info("Time-based validation model metrics are missing from results.json.")
 st.header("2. Requests to act on first")
 st.dataframe(dec[dec.action != "NO_ACTION"].sort_values("est_benefit", ascending=False).head(15))
 
 st.header("3. Recommended actions and budget")
 st.bar_chart(dec.action.value_counts())
-eb = (res.get("decision", {}).get("public_holdout", {}) or {}).get("est_benefit", {})
-st.dataframe(pd.DataFrame([eb]).T.rename(columns={0: "estimated benefit (EGP)"})) if eb else st.info("Add the policy baseline comparisons to results.json.")
 
+eb = (res.get("decision", {}).get("public_holdout", {}) or {}).get("est_benefit", {})
+if eb:
+    st.dataframe(
+        pd.DataFrame([eb]).T.rename(
+            columns={0: "estimated benefit (EGP)"}
+        )
+    )
+else:
+    st.info("Add the policy baseline comparisons to results.json.")
 st.header("4. Customer segments")
 segments_path = rd("segments.csv")
 if os.path.exists(segments_path):
